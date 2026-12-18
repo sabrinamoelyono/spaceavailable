@@ -24,6 +24,17 @@ tr:last-child td{border-bottom:0}
 .note{font-size:13px;color:var(--dim)}
 img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
 @media (max-width:800px){.grid{grid-template-columns:1fr}}
+@page{size:A4 landscape;margin:12mm}
+@media print{
+ body{background:#fff;font-size:11.5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ main{max-width:none;padding:0}
+ h1{font-size:30px} .sub{margin-bottom:14px} h2{font-size:16px;margin:16px 0 8px}
+ .card{padding:8px;border:0} .card svg{max-height:150mm;width:auto;margin:0 auto}
+ th,td{padding:5px 10px} .dot{width:18px;height:18px;line-height:18px;font-size:10px}
+ .pb{break-before:page} table,figure{break-inside:avoid}
+ .grid{grid-template-columns:1fr 1fr}
+ .sources img{max-height:120mm;width:auto}
+}
 </style></head>
 <body><main>
 
@@ -117,7 +128,7 @@ img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
 </svg>
 </div>
 
-<div class="grid">
+<div class="grid pb">
 <div>
 <h2>Measurements</h2>
 <table>
@@ -160,10 +171,10 @@ img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
   <tr><td></td><td>Main hall (amphitheater + open floor)</td><td class="num">≈ 61 m²</td></tr>
 </table>
 
-<h2>Sources</h2>
-<div class="grid">
+<h2 class="pb">Sources</h2>
+<div class="grid sources">
   <figure style="margin:0"><img src="source/layout-render.jpg" alt="Venue layout render"><figcaption class="note">Venue layout render</figcaption></figure>
-  <p class="note">Hand-measured sketch: <a href="source/measurement-sketch.pdf">source/measurement-sketch.pdf</a><br>(The sketch is drawn upside down; it has been turned 90° here to match the render.)</p>
+  <figure style="margin:0"><img src="source/measurement-sketch.png" alt="Hand-measured sketch"><figcaption class="note">Hand-measured sketch (drawn upside down; turned 90° in the plan to match the render). Original: source/measurement-sketch.pdf</figcaption></figure>
 </div>
 
 </main></body></html>

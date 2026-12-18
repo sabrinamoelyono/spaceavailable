@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Space Available — Layout &amp; Measurements</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--red:#d71920;--ink:#141414;--dim:#7a7a7a;--line:#d9d9d9}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f4f2;color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:1200px;margin:0 auto;padding:40px 32px 64px}
+h1{font-size:40px;letter-spacing:-.01em;margin:0 0 4px}
+h2{font-size:20px;margin:40px 0 12px}
+.sub{color:var(--dim);margin:0 0 28px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px}
+svg{width:100%;height:auto;display:block}
+table{border-collapse:collapse;width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:9px 14px;border-bottom:1px solid var(--line)}
+th{background:#fafafa;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--dim)}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.dot{display:inline-block;width:22px;height:22px;border-radius:50%;color:#fff;font-weight:700;font-size:12px;text-align:center;line-height:22px;margin-right:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.note{font-size:13px;color:var(--dim)}
+img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
+@media (max-width:800px){.grid{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+
+<h1>Space Available — Layout</h1>
+<p class="sub">Main hall floor plan with on-site measurements (sketch dated 18 Dec 2025). Drawn to scale at 1 m = 60 px, oriented like the venue render: bar on the right, meditation room top-left.</p>
+
+<div class="card">
+<svg viewBox="0 0 1160 600" font-family="Helvetica,Arial,sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#d71920"/>
+    </marker>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cfcfcf" stroke-width="2"/>
+    </pattern>
+  </defs>
+
+  <!-- Unmeasured neighbouring rooms -->
+  <rect x="40" y="60" width="160" height="220" fill="url(#hatch)" stroke="#9a9a9a" stroke-dasharray="6 5"/>
+  <text x="120" y="160" text-anchor="middle" font-size="15" font-weight="700" fill="#555">MEDITATION</text>
+  <text x="120" y="180" text-anchor="middle" font-size="12" fill="#888">not in package</text>
+  <text x="120" y="196" text-anchor="middle" font-size="12" fill="#888">not measured</text>
+
+  <rect x="40" y="320" width="160" height="156" fill="url(#hatch)" stroke="#9a9a9a" stroke-dasharray="6 5"/>
+  <text x="120" y="396" text-anchor="middle" font-size="15" font-weight="700" fill="#555">TOILET</text>
+  <text x="120" y="416" text-anchor="middle" font-size="12" fill="#888">not measured</text>
+
+  <rect x="1000" y="160" width="120" height="296" fill="#e6efff" stroke="#4a7fe0" stroke-dasharray="6 5"/>
+  <text x="1060" y="300" text-anchor="middle" font-size="18" font-weight="700" fill="#2c5fc0">BAR</text>
+  <text x="1060" y="320" text-anchor="middle" font-size="12" fill="#6b86b8">not measured</text>
+
+  <!-- Main hall (column grid) -->
+  <path d="M260 140 L596 149 L929 140 L929 476 L596 467 L260 476 Z" fill="#fafafa" stroke="#141414" stroke-width="2"/>
+  <line x1="596" y1="149" x2="596" y2="467" stroke="#bbb" stroke-dasharray="4 6"/>
+
+  <!-- Amphitheater: 4 m wide x 6 m long -->
+  <path d="M428 128
+           C 520 128, 560 170, 540 230
+           C 525 275, 525 335, 540 380
+           C 565 450, 520 488, 428 488
+           C 336 488, 291 450, 316 380
+           C 331 335, 331 275, 316 230
+           C 296 170, 336 128, 428 128 Z"
+        fill="#ffb04a" fill-opacity=".55" stroke="#e08a00" stroke-width="2"/>
+  <text x="428" y="300" text-anchor="middle" font-size="17" font-weight="700">AMPHITHEATER</text>
+  <text x="428" y="320" text-anchor="middle" font-size="13" fill="#555">6 m × 4 m</text>
+  <!-- 4 m across -->
+  <line x1="308" y1="350" x2="548" y2="350" stroke="#d71920" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="428" y="343" text-anchor="middle" font-size="13" font-weight="700" fill="#d71920">4 m</text>
+  <!-- 6 m long -->
+  <line x1="570" y1="128" x2="570" y2="488" stroke="#d71920" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="582" y="312" font-size="13" font-weight="700" fill="#d71920" transform="rotate(90 582 312)" text-anchor="middle">6 m</text>
+
+  <!-- Columns -->
+  <g fill="#141414">
+    <rect x="252" y="132" width="16" height="16"/><rect x="252" y="468" width="16" height="16"/>
+    <rect x="588" y="141" width="16" height="16"/><rect x="588" y="459" width="16" height="16"/>
+    <rect x="921" y="132" width="16" height="16"/><rect x="921" y="468" width="16" height="16"/>
+  </g>
+  <g fill="#555"><circle cx="584" cy="139" r="3"/><circle cx="608" cy="139" r="3"/><circle cx="596" cy="127" r="3"/></g>
+
+  <!-- Dimensions -->
+  <g stroke="#d71920" stroke-width="1.5" fill="none">
+    <line x1="230" y1="140" x2="230" y2="476" marker-start="url(#a)" marker-end="url(#a)"/>
+    <line x1="260" y1="100" x2="596" y2="100" marker-start="url(#a)" marker-end="url(#a)"/>
+    <line x1="596" y1="100" x2="929" y2="100" marker-start="url(#a)" marker-end="url(#a)"/>
+    <line x1="260" y1="520" x2="596" y2="520" marker-start="url(#a)" marker-end="url(#a)"/>
+    <line x1="596" y1="520" x2="929" y2="520" marker-start="url(#a)" marker-end="url(#a)"/>
+    <line x1="655" y1="149" x2="655" y2="467" marker-start="url(#a)" marker-end="url(#a)"/>
+    <line x1="960" y1="140" x2="960" y2="476" marker-start="url(#a)" marker-end="url(#a)"/>
+  </g>
+  <g font-size="15" font-weight="700" fill="#d71920" text-anchor="middle">
+    <text x="218" y="308" transform="rotate(-90 218 308)">5.60 m</text>
+    <text x="428" y="90">5.50 m</text>
+    <text x="762" y="90">5.30 m</text>
+    <text x="428" y="542">5.70 m</text>
+    <text x="762" y="542">5.80 m</text>
+    <text x="670" y="308" transform="rotate(90 670 308)">5.30 m</text>
+    <text x="975" y="308" transform="rotate(90 975 308)">5.60 m</text>
+  </g>
+
+  <text x="762" y="300" text-anchor="middle" font-size="17" font-weight="700" fill="#555">OPEN FLOOR</text>
+  <text x="762" y="320" text-anchor="middle" font-size="13" fill="#888">retail / display / standing</text>
+
+  <!-- Scale bar -->
+  <g transform="translate(260 575)">
+    <rect x="0" y="0" width="60" height="6" fill="#141414"/><rect x="60" y="0" width="60" height="6" fill="#fff" stroke="#141414"/>
+    <rect x="120" y="0" width="60" height="6" fill="#141414"/><rect x="180" y="0" width="60" height="6" fill="#fff" stroke="#141414"/>
+    <text x="0" y="-6" font-size="11">0</text><text x="120" y="-6" font-size="11" text-anchor="middle">2 m</text><text x="240" y="-6" font-size="11" text-anchor="middle">4 m</text>
+  </g>
+  <text x="929" y="586" text-anchor="end" font-size="12" fill="#888">■ column  ·  dashed = adjoining area, size not measured</text>
+</svg>
+</div>
+
+<div class="grid">
+<div>
+<h2>Measurements</h2>
+<table>
+  <tr><th>Between</th><th>Size</th></tr>
+  <tr><td>Left wall (meditation side ↔ toilet side)</td><td class="num">5.60 m</td></tr>
+  <tr><td>Top, left bay (meditation corner → centre column)</td><td class="num">5.50 m</td></tr>
+  <tr><td>Top, right bay (centre column → bar corner)</td><td class="num">5.30 m</td></tr>
+  <tr><td>Bottom, left bay (toilet corner → centre column)</td><td class="num">5.70 m</td></tr>
+  <tr><td>Bottom, right bay (centre column → bar corner)</td><td class="num">5.80 m</td></tr>
+  <tr><td>Centre columns (top ↔ bottom)</td><td class="num">5.30 m</td></tr>
+  <tr><td>Bar-side columns (top ↔ bottom)</td><td class="num">5.60 m</td></tr>
+  <tr><td><b>Amphitheater</b> (long × wide)</td><td class="num"><b>6 m × 4 m</b></td></tr>
+</table>
+</div>
+<div>
+<h2>Size summary</h2>
+<table>
+  <tr><th>Item</th><th>Approx.</th></tr>
+  <tr><td>Main hall length (left wall → bar columns)</td><td class="num">≈ 11.1 – 11.5 m</td></tr>
+  <tr><td>Main hall depth</td><td class="num">≈ 5.3 – 5.6 m</td></tr>
+  <tr><td>Left bay (with amphitheater)</td><td class="num">≈ 30.5 m²</td></tr>
+  <tr><td>Right bay (open floor)</td><td class="num">≈ 30.2 m²</td></tr>
+  <tr><td><b>Main hall total</b></td><td class="num"><b>≈ 61 m²</b></td></tr>
+  <tr><td>Amphitheater footprint (bounding box)</td><td class="num">≤ 24 m²</td></tr>
+</table>
+<p class="note">Areas are estimates from the side lengths only (no diagonals were measured, and the room is not a perfect rectangle). The amphitheater's 6 m length is a little longer than the 5.6 m bay — worth re-checking on site whether it was measured to the column faces or past them.</p>
+</div>
+</div>
+
+<h2>Zones (from venue layout)</h2>
+<table>
+  <tr><th>#</th><th>Zone</th><th>Size</th></tr>
+  <tr><td><span class="dot" style="background:#1b2a55">1</span></td><td>Tunnel / Main Entrance</td><td>not measured</td></tr>
+  <tr><td><span class="dot" style="background:#c8102e">2</span></td><td>Reception</td><td>not measured</td></tr>
+  <tr><td><span class="dot" style="background:#e89a9a">3</span></td><td>Library</td><td>not measured</td></tr>
+  <tr><td><span class="dot" style="background:#8bc48a">4</span></td><td>Amphitheater</td><td class="num">6 m × 4 m</td></tr>
+  <tr><td><span class="dot" style="background:#d9c800;color:#000">5</span></td><td>Retail Area / Display (two spots)</td><td>not measured</td></tr>
+  <tr><td><span class="dot" style="background:#22c322">6</span></td><td>Meditation Room — excluded from the package</td><td>not measured</td></tr>
+  <tr><td><span class="dot" style="background:#4a86e8">7</span></td><td>Bar Area</td><td>not measured</td></tr>
+  <tr><td></td><td>Main hall (amphitheater + open floor)</td><td class="num">≈ 61 m²</td></tr>
+</table>
+
+<h2>Sources</h2>
+<div class="grid">
+  <figure style="margin:0"><img src="source/layout-render.jpg" alt="Venue layout render"><figcaption class="note">Venue layout render</figcaption></figure>
+  <p class="note">Hand-measured sketch: <a href="source/measurement-sketch.pdf">source/measurement-sketch.pdf</a><br>(The sketch is drawn upside down; it has been turned 90° here to match the render.)</p>
+</div>
+
+</main></body></html>

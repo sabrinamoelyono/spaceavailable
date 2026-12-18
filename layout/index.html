@@ -7,6 +7,8 @@
 *{box-sizing:border-box}
 body{margin:0;background:#f4f4f2;color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
 main{max-width:1200px;margin:0 auto;padding:40px 32px 64px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.head img{height:64px;width:auto;border:0;border-radius:0}
 h1{font-size:40px;letter-spacing:-.01em;margin:0 0 4px}
 h2{font-size:20px;margin:40px 0 12px}
 .sub{color:var(--dim);margin:0 0 28px}
@@ -25,7 +27,7 @@ img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
 </style></head>
 <body><main>
 
-<h1>Space Available — Layout</h1>
+<div class="head"><h1>Space Available — Layout</h1><img src="assets/venue-logo-black.png" alt="Space Available logo"></div>
 <p class="sub">Main hall floor plan with on-site measurements (sketch dated 18 Dec 2025). Drawn to scale at 1 m = 60 px, oriented like the venue render: bar on the right, meditation room top-left.</p>
 
 <div class="card">
@@ -38,6 +40,8 @@ img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
       <line x1="0" y1="0" x2="0" y2="8" stroke="#cfcfcf" stroke-width="2"/>
     </pattern>
   </defs>
+
+  <image href="assets/venue-logo-black.png" x="1000" y="14" width="120" height="55"/>
 
   <!-- Unmeasured neighbouring rooms -->
   <rect x="40" y="60" width="160" height="220" fill="url(#hatch)" stroke="#9a9a9a" stroke-dasharray="6 5"/>
